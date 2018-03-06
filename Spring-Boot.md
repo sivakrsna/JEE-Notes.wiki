@@ -5,7 +5,7 @@ Spring Boot
 @RestController
 class HelloController {
   @RequestMapping("/")
-  def hello() {
+  public void hello() {
    return "Hello World"
   }
 }
@@ -21,3 +21,5 @@ complete applications with just application code, but no need for a traditional
 project build.
 * _The Actuator_ — Gives you insight into what’s going on inside of a running Spring
 Boot application.
+    Actuator instead offers the ability to
+inspect the internals of your application at runtime.
