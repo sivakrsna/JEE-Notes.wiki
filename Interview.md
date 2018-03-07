@@ -72,6 +72,18 @@ dependency injection (DI) to manage the components that make up an application.
 This includes creating associations between collaborating components. As such, these
 objects are cleaner and easier to understand, support reuse, and are easy to unit test.
 
+### Bean Scopes
+**Singleton** : It returns a single bean instance per Spring IoC container.This single instance is stored in a cache of such singleton beans, and all subsequent requests and references for that named bean return the cached object.If no bean scope is specified in bean configuration file, default to singleton.
+
+**Prototype** : It returns a new bean instance each time when requested. It does not store any cache version like singleton.
+
+**Request** : It returns a single bean instance per HTTP request.
+
+**Session** : It returns a single bean instance per HTTP session (User level session).
+
+**GlobalSession** : It returns a single bean instance per global HTTP session. It is only valid in the context of a web-aware Spring ApplicationContext (Application level session).
+
+
 #### Singleton vs Prototype 
 
 **Prototype scope** = A new object is created each time it is injected/looked up. It will use new SomeClass() each time.
