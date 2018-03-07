@@ -30,6 +30,12 @@ The ServletContext gives information about the container in which the servlet (o
 
 The PageContext gives the servlet (or JSP) information about the request that it is currently handling and contains information about the request and any parameters, the session, the response object, a reference to the output stream and also a reference to the web application's ServletContext.
 
+> The servletConfig is an object passed to the servlet during the creation, that contains configuration available in the web.xml
+
+> The servletContext is an object shared in the same web application that contains data available in the application scope. This is the reason it's also referred to as application context.
+
+> The pageContext is an object that contains information about the page and references to request, response, session, servletContext and output stream objects.
+
 ## Spring
 
 #### Dependency injection
