@@ -72,7 +72,3 @@ dependency injection (DI) to manage the components that make up an application.
 This includes creating associations between collaborating components. As such, these
 objects are cleaner and easier to understand, support reuse, and are easy to unit test.
 
-### Microservices
-The microservice architectural style is an approach to developing a single application as a suite of small services, each running in its own process and communicating with lightweight mechanisms, often an HTTP resource API.
-
-These services are built around business capabilities and independently deploy-able by fully automated deployment machinery. There is a bare minimum of centralized management of these services, which may be written in different programming languages and use different data storage technologies.
