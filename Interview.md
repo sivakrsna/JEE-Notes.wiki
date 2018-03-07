@@ -16,6 +16,20 @@ JspWriters.
 * page : This is simply a synonym for this, and is used to call the methods defined by the translated servlet class.
 * Exception : The Exception object allows the exception data to be accessed by designated JSP.
 
+#### ServletConfig vs ServletContext
+
+> The ServletConfig parameters are specified for a particular servlet and are unknown to other servlets. It is used for intialising purpose.
+
+> The ServletContext parameters are specified for an entire application outside of any particular servlet and are available to all the servlets within that application. It has is application scoped and thus globally accessible across the pages.
+
+[stack](https://stackoverflow.com/questions/4223564/servletconfig-vs-servletcontext)
+![](https://i.stack.imgur.com/RtckU.png)
+
+#### ServletContext and PageContext
+The ServletContext gives information about the container in which the servlet (or JSP) is running in. Parameters for this can be setup in the web application deployment descriptor and there is one ServletContext per web application.
+
+The PageContext gives the servlet (or JSP) information about the request that it is currently handling and contains information about the request and any parameters, the session, the response object, a reference to the output stream and also a reference to the web application's ServletContext.
+
 ## Spring
 
 #### Dependency injection
