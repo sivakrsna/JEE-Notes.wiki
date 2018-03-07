@@ -7,6 +7,8 @@ Monolithic architecture be broken down into multiple component services.
 
 Most large scale web sites including Twitter, Netflix, Amazon and eBay have evolved from a monolithic architecture to a microservices architecture.
 
+[Microsoft](https://docs.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices)
+
 ### Advantages
 * In a microservices architecture, services are small, independent, and loosely coupled.
 * Each service is a separate codebase, which can be managed by a small development team.
