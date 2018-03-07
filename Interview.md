@@ -18,9 +18,9 @@ JspWriters.
 
 #### ServletConfig vs ServletContext
 
-> The ServletConfig parameters are specified for a particular servlet and are unknown to other servlets. It is used for intialising purpose.
+ The ServletConfig parameters are specified for a particular servlet and are unknown to other servlets. It is used for intialising purpose.
 
-> The ServletContext parameters are specified for an entire application outside of any particular servlet and are available to all the servlets within that application. It has is application scoped and thus globally accessible across the pages.
+ The ServletContext parameters are specified for an entire application outside of any particular servlet and are available to all the servlets within that application. It has is application scoped and thus globally accessible across the pages.
 
 [stack](https://stackoverflow.com/questions/4223564/servletconfig-vs-servletcontext)
 ![](https://i.stack.imgur.com/RtckU.png)
