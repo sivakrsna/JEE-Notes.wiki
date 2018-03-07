@@ -72,3 +72,23 @@ dependency injection (DI) to manage the components that make up an application.
 This includes creating associations between collaborating components. As such, these
 objects are cleaner and easier to understand, support reuse, and are easy to unit test.
 
+#### Spring Request and Prototype Scope
+
+Prototype - Scopes a single bean definition to any number of object instances.
+
+Request - Scopes a single bean definition to the lifecycle of a single HTTP request; that is each and every HTTP request will have its own instance of a bean created off the back of a single bean definition. Only valid in the context of a web-aware Spring ApplicationContext.
+
+Prototype creates a brand new instance everytime you call getBean on the ApplicationContext. Whereas for Request, only one instance is created for an HttpRequest. So in a single HttpRequest, I can call getBean twice on Application and there will only ever be one bean instantiated, whereas that same bean scoped to Prototype in that same single HttpRequest would get 2 different instances.
+
+````
+HttpRequest scope
+
+Mark mark1 = context.getBean("mark"); 
+Mark mark2 = context.getBean("mark"); 
+mark1 == mark2; //This will return true 
+Prototype scope
+
+Mark mark1 = context.getBean("mark"); 
+Mark mark2 = context.getBean("mark"); 
+mark1 == mark2; //This will return false 
+````
