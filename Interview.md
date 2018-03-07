@@ -86,6 +86,7 @@ HttpRequest scope
 Mark mark1 = context.getBean("mark"); 
 Mark mark2 = context.getBean("mark"); 
 mark1 == mark2; //This will return true 
+
 Prototype scope
 
 Mark mark1 = context.getBean("mark"); 
