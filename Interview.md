@@ -72,6 +72,12 @@ dependency injection (DI) to manage the components that make up an application.
 This includes creating associations between collaborating components. As such, these
 objects are cleaner and easier to understand, support reuse, and are easy to unit test.
 
+#### Singleton vs Prototype 
+
+**Prototype scope** = A new object is created each time it is injected/looked up. It will use new SomeClass() each time.
+
+**Singleton scope** = (Default) The same object is returned each time it is injected/looked up. Here it will instantiate one instance of SomeClass and then return it each time.
+
 #### Spring Request and Prototype Scope
 
 Prototype - Scopes a single bean definition to any number of object instances.
