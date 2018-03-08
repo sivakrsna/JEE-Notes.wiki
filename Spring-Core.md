@@ -137,6 +137,21 @@ dependencies by finding other beans in the application context that are a match 
 the bean’s needs. To indicate that autowiring should be performed, you can use
 Spring’s @Autowired annotation.
 
+#### The four kinds of autowiring
+When it comes to automatically wiring beans with their dependencies, Spring has a lot
+of clues to work from. As a result, Spring provides four flavors of autowiring:
+* byName—Attempts to match all properties of the autowired bean with beans
+that have the same name (or ID) as the properties. Properties for which there’s
+no matching bean will remain unwired.
+* byType—Attempts to match all properties of the autowired bean with beans
+whose types are assignable to the properties. Properties for which there’s no
+matching bean will remain unwired.
+* constructor—Tries to match up a constructor of the autowired bean with
+beans whose types are assignable to the constructor arguments.
+* autodetect—Attempts to apply constructor autowiring first. If that fails,
+byType will be tried.
+Each of these options has its pros
+
 Although there are some subtle differences between
 @Inject and @Autowired, they’re interchangeable in many cases.
 I have no strong preference between @Autowired and @Inject. In fact, I sometimes
