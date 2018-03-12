@@ -34,6 +34,14 @@ dependency injection (DI) to manage the components that make up an application.
 This includes creating associations between collaborating components. As such, these
 objects are cleaner and easier to understand, support reuse, and are easy to unit test.
 
+#### Constructor-based or setter-based DI
+
+Since you can mix both, Constructor- and Setter-based DI, it is a good rule of thumb to use constructor arguments for mandatory dependencies and setters for optional dependencies. Note that the use of a @Required annotation on a setter can be used to make setters required dependencies.
+
+The Spring team generally advocates setter injection, because large numbers of constructor arguments can get unwieldy, especially when properties are optional. Setter methods also make objects of that class amenable to reconfiguration or re-injection later. Management through JMX MBeans is a compelling use case.
+
+Some purists favor constructor-based injection. Supplying all object dependencies means that the object is always returned to client (calling) code in a totally initialized state. The disadvantage is that the object becomes less amenable to reconfiguration and re-injection.
+
 #### Singleton vs Prototype 
 
 **Prototype scope** = A new object is created each time it is injected/looked up. It will use new SomeClass() each time.
@@ -62,7 +70,27 @@ Mark mark2 = context.getBean("mark");
 mark1 == mark2; //This will return false 
 ````
 
-### Prototype in Singleton 
+#### Prototype in Singleton 
 
 1. [Method Injection](https://dzone.com/articles/method-injection-spring)
 2. [Method Replacement](http://www.java2s.com/Code/Java/Spring/MethodReplacementExample.htm)
+
+#### Circular Dependencies
+
+It happens when a bean A depends on another bean B, and the bean B depends on the bean A as well:
+
+Bean A → Bean B → Bean A
+
+Of course, we could have more beans implied:
+
+Bean A → Bean B → Bean C → Bean D → Bean E → Bean A
+
+If you use predominantly constructor injection, it is possible to create an unresolvable circular dependency scenario.
+
+For example: Class A requires an instance of class B through constructor injection, and class B requires an instance of class A through constructor injection. If you configure beans for classes A and B to be injected into each other, the Spring IoC container detects this circular reference at runtime, and throws a BeanCurrentlyInCreationException.
+
+One possible solution is to edit the source code of some classes to be configured by setters rather than constructors. Alternatively, avoid constructor injection and use setter injection only. In other words, although it is not recommended, you can configure circular dependencies with setter injection.
+
+Unlike the typical case (with no circular dependencies), a circular dependency between bean A and bean B forces one of the beans to be injected into the other prior to being fully initialized itself (a classic chicken/egg scenario).
+
+
