@@ -62,7 +62,7 @@ Mark mark2 = context.getBean("mark");
 mark1 == mark2; //This will return false 
 ````
 
-### Singleton in Prototype
+### Prototype in Singleton 
 
 1. [Method Injection](https://dzone.com/articles/method-injection-spring)
 2. [Method Replacement](http://www.java2s.com/Code/Java/Spring/MethodReplacementExample.htm)
