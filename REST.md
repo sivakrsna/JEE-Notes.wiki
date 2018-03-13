@@ -15,3 +15,7 @@
 7. OPTIONS:- Used when the client wants to determine other available methods to retrieve or process a document on the Web server.
 
 8. CONNECT:- Used when the client wants to establish a transparent connection to a remote host, usually to facilitate SSL-encrypted communication (HTTPS) through an HTTP proxy.
+
+#### PUT vs POST
+POST - To create document or any other resource
+PUT - To update the created document or any other resource.
