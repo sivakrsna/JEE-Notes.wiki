@@ -18,4 +18,5 @@
 
 #### PUT vs POST
 POST - To create document or any other resource
+
 PUT - To update the created document or any other resource.
