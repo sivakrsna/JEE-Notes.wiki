@@ -20,3 +20,11 @@
 POST - To create document or any other resource
 
 PUT - To update the created document or any other resource.
+
+
+#### Versioning
+[Versioning](http://www.baeldung.com/rest-versioning)
+high level approaches to versioning the REST API:
+
+URI Versioning – version the URI space using version indicators
+Media Type Versioning – version the Representation of the Resource
